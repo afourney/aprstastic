@@ -12,17 +12,41 @@ call_sign: N0CALL
 aprsis_passcode: 12345 
 
 
+# APRS-IS Server Connection Settings
+#aprsis_host: rotate.aprs.net
+#aprsis_port: 14580
+
+
+# APRS-IS Range Filter (optional)
+# Specify a fixed location (latitude/longitude) and range to receive nearby station positions.
+# If latitude/longitude are omitted, the gateway beacon location will be used if provided.
+#aprsis_filter_latitude: 47.6205063
+#aprsis_filter_longitude: -122.3518523
+aprsis_filter_distance_km: 80
+
+
+# APRS station cache (hours)
+aprsis_station_max_age_hours: 6
+
+
+# APRS station distance units for !stations (km or mi)
+aprsis_station_distance_units: km
+
+
 # Maximum length of an APRS text message. 
 # If null, or commented out, default to 67 as per APRS specification
 # max_aprs_message_length: 128
 
 
-# Only serial devices are supported right now. 
-# If 'device' is null (or commented out), an attempt will be made to 
-# detected it automatically.
+# Meshtastic interface options:
+#   type: serial (default) or tcp
+#   serial: specify 'device' or leave blank for auto-detect
+#   tcp: set 'host' (and optional 'port', default 4403)
 meshtastic_interface: 
    type: serial
 #  device: /dev/ttyACM0
+#  host: 192.168.1.50
+#  port: 4403
 
 
 # Beacon new registrations to APRS-IS to facilitate discovery
